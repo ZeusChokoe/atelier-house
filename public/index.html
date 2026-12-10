@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2eb">
+    <meta name="description" content="A considered wardrobe, shaped by independent designers. Discover enduring pieces at Atelier House.">
+    <title>Atelier House — A considered wardrobe</title>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+    <script type="module" src="/fitting-room.js"></script>
+  </head>
+  <body>
+    <div class="announcement">Complimentary delivery on orders over R3,500 <span aria-hidden="true">✳</span> Thoughtfully made, always.</div>
+    <header class="site-header">
+      <button class="menu-toggle icon-button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#collection">Collections</a><a href="#fit-studio">Fit studio</a><a href="#designers">The designers</a><a href="#journal">Journal</a>
+      </nav>
+      <a class="wordmark" href="#" aria-label="Atelier House home">ATELIER <span>HOUSE</span></a>
+      <div class="header-actions">
+        <a class="account-link" href="#designers">Our world</a>
+        <button class="bag-button" aria-label="Open shopping bag">Bag <span class="bag-count">0</span></button>
+      </div>
+    </header>
+    <nav class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="#collection">Collections</a><a href="#fit-studio">Fit studio</a><a href="#designers">The designers</a><a href="#journal">Journal</a>
+    </nav>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-image" role="img" aria-label="A quiet, sculptural fashion portrait in warm afternoon light"></div>
+        <div class="hero-shade"></div>
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow-light">Independent design, considered living</p>
+          <h1 id="hero-title">A wardrobe<br>with <em>intention.</em></h1>
+          <p class="hero-description">Distinctive pieces. Thoughtfully made.<br>Chosen to stay with you.</p>
+          <a class="button button-light" href="#collection">Discover the collection <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-index"><span>01</span><i></i><span>03</span></div>
+        <div class="hero-note">THE AUTUMN EDITION — NO. 01</div>
+      </section>
+
+      <section class="intro section-wrap">
+        <div class="intro-kicker">A house of independent voices</div>
+        <div class="intro-main">
+          <h2>For those who<br>dress <em>like themselves.</em></h2>
+          <div class="intro-aside">
+            <p>We bring together a new generation of designers who believe what you wear should mean something. Pieces made with care, and made to be lived in.</p>
+            <a class="text-link" href="#designers">Get to know the house <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="intro-rule"><span>EST. MMXXI</span><span>JOHANNESBURG · EVERYWHERE</span></div>
+      </section>
+
+      <section id="collection" class="collection section-wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">The edit / 01</p><h2>Considered <em>form.</em></h2></div>
+          <a class="text-link" href="#pieces">View all pieces <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="collection-feature">
+          <a class="feature-photo" href="#pieces" aria-label="Explore the Form and feeling collection">
+            <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=85" alt="Model in a tailored black evening look" loading="lazy">
+            <span class="feature-caption">FORM &amp; FEELING — A STUDY IN CONTRAST</span>
+          </a>
+          <div class="feature-note">
+            <p class="eyebrow">A study in contrast</p>
+            <h3>Soft lines.<br>Strong presence.</h3>
+            <p>New shapes for the in-between moments. A little structure, a lot of room to move.</p>
+            <a class="button button-dark" href="#pieces">Explore the edit <span aria-hidden="true">↗</span></a>
+            <span class="feature-note-index">01 — 06</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="pieces" class="pieces section-wrap">
+        <div class="section-heading section-heading-small">
+          <div><p class="eyebrow">Pieces to keep</p><h2>The new <em>arrivals.</em></h2></div>
+          <span class="currency-note">PRICES IN ZAR</span>
+        </div>
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="fit-studio" class="fit-studio section-wrap">
+        <div class="fit-heading">
+          <div><p class="eyebrow">The fitting room / preview</p><h2>Your form.<br><em>Your point of view.</em></h2></div>
+          <p>Make a simple body profile, then see a sculptural 3D drape preview in the selected piece.</p>
+        </div>
+        <div class="fit-layout">
+          <div class="fit-view">
+            <div class="fit-canvas-wrap">
+              <canvas id="fit-canvas" aria-label="Interactive three-dimensional body and garment preview"></canvas>
+              <span class="fit-view-label">DRAG TO TURN · SCROLL TO ZOOM</span>
+              <button class="reset-fit-view" type="button">Reset view ↗</button>
+            </div>
+            <div class="fit-view-caption"><span class="render-status">Building your preview…</span><span>PROCEDURAL 3D STUDY</span></div>
+          </div>
+          <div class="fit-controls">
+            <p class="eyebrow">01 / Your model</p>
+            <label for="body-profile">Start with a profile</label>
+            <select id="body-profile">
+              <option value="studio">Studio sample · 170 cm</option>
+              <option value="petite">Petite form · 158 cm</option>
+              <option value="tall">Tall form · 180 cm</option>
+              <option value="custom">Create my own</option>
+            </select>
+            <div class="measurement-grid">
+              <label>Height <span>cm</span><input id="fit-height" type="number" min="130" max="220" value="170" inputmode="numeric"></label>
+              <label>Bust <span>cm</span><input id="fit-bust" type="number" min="60" max="160" value="88" inputmode="numeric"></label>
+              <label>Waist <span>cm</span><input id="fit-waist" type="number" min="45" max="150" value="72" inputmode="numeric"></label>
+              <label>Hips <span>cm</span><input id="fit-hips" type="number" min="60" max="170" value="96" inputmode="numeric"></label>
+            </div>
+            <p class="measure-note">Use your own measurements or explore a sample silhouette. This is a stylized mannequin, not a body scan.</p>
+            <div class="fit-rule"></div>
+            <p class="eyebrow">02 / Choose a piece</p>
+            <label for="fit-garment">From the current edit</label>
+            <select id="fit-garment"></select>
+            <div class="fit-estimate-box"><span class="fit-estimate">Illustrative estimate</span><p class="fit-estimate-details">Sample garment measurements are not a real size chart.</p></div>
+            <p class="fit-disclaimer">Visual drape and ease are illustrative only—not a fit guarantee or sizing recommendation. Final fit depends on actual garment patterns, fabric, and construction.</p>
+            <div class="nedo-panel">
+              <button class="button button-dark nedo-drape-button" type="button" hidden>Request a NeDO drape <span aria-hidden="true">↗</span></button>
+              <p class="nedo-status" aria-live="polite">Checking optional NeDO service…</p>
+              <p class="nedo-message" aria-live="polite"></p>
+              <span class="privacy-note">Your model stays in this browser. Measurements are sent only if you request a NeDO study.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="designers" class="designers">
+        <div class="designer-photo"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1300&q=85" alt="Designer-led fashion, made to be worn your way" loading="lazy"></div>
+        <div class="designer-copy">
+          <p class="eyebrow">The people behind the pieces</p>
+          <h2>Made by many.<br><em>Chosen as one.</em></h2>
+          <p>Meet the independent minds shaping a more personal kind of luxury — from first sketch to final stitch.</p>
+          <a class="button button-outline" href="#journal">Meet our designers <span aria-hidden="true">↗</span></a>
+          <div class="designer-signoff">A HOUSE BUILT ON GOOD TASTE &amp; BETTER QUESTIONS</div>
+        </div>
+      </section>
+
+      <section id="journal" class="journal section-wrap">
+        <p class="eyebrow">Notes from the house</p>
+        <div class="journal-row">
+          <h2>Good things,<br><em>in good company.</em></h2>
+          <div class="journal-copy"><p>Letters on making, wearing and keeping. The occasional invitation. No noise.</p>
+            <form class="newsletter-form">
+              <label class="sr-only" for="newsletter-email">Your email address</label>
+              <input id="newsletter-email" name="email" type="email" placeholder="Your email address" required>
+              <button type="submit" aria-label="Subscribe to the newsletter">↗</button>
+            </form><span class="newsletter-message" aria-live="polite">A note now and then. Unsubscribe whenever you like.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a class="wordmark footer-wordmark" href="#">ATELIER <span>HOUSE</span></a>
+      <p>Independent by nature.<br>Considered by design.</p>
+      <div class="footer-links"><a href="#collection">Shop the edit</a><a href="#designers">Our designers</a><a href="mailto:hello@atelierhouse.co.za">Get in touch</a></div>
+      <span class="copyright">© ATELIER HOUSE 2026</span>
+    </footer>
+
+    <div class="drawer-backdrop" hidden></div>
+    <aside class="cart-drawer" aria-label="Shopping bag" aria-modal="true" role="dialog" aria-hidden="true">
+      <div class="drawer-heading"><div><p class="eyebrow">Your selection</p><h2>The bag <span class="drawer-count">(0)</span></h2></div><button class="close-drawer icon-button" aria-label="Close shopping bag">×</button></div>
+      <div class="cart-items"></div>
+      <div class="empty-bag"><span>✳</span><p>Your bag is taking a moment.</p><a class="text-link" href="#pieces">Discover the collection ↗</a></div>
+      <div class="cart-summary">
+        <div class="summary-line"><span>Subtotal</span><span class="subtotal">R0</span></div>
+        <p>Delivery and taxes calculated at checkout.</p>
+        <button class="checkout-button button button-dark">Continue to checkout <span aria-hidden="true">↗</span></button>
+        <p class="checkout-message" aria-live="polite"></p>
+        <span class="secure-note">SECURE CHECKOUT BY PAYFAST</span>
+      </div>
+    </aside>
+    <form class="payfast-form" method="post" hidden></form>
+  </body>
+</html>
